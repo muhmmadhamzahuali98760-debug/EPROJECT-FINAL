@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.hero {
+    min-height: 70vh;
+    background: linear-gradient(to right, #0b3c5d, #1b6ca8);
+    color: white;
+}
+
+
+.about h2 {
+    color: #0b3c5d;
+}
+
+.about p {
+    max-width: 700px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+.player-card {
+    border-top: 4px solid #007bff;
+}
+
+.game-card {
+    border-top: 4px solid #28a745;
+}
+
+
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: rgb(5, 167, 231);
+}
+
+
+.card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+
+.btn-primary {
+    background-color: #1b263b;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #415a77;
+}
+
+
+.card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+
+.btn-primary {
+    background-color: #1b263b;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #415a77;
+}
+
+
+
+
+body {
+    background-color: rgb(46, 164, 211);
+    font-family: Arial, sans-serif;
+}
+
+p {
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* Button Style */
+.btn-primary {
+    background-color: #1b263b;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #415a77;
+}
+
+.gen {
+    text-align: center;   /* center text + image */
+    margin-top: 30px;
+}
+
+.img7{
+    height: 10px;
+    width: 10px;
+}
+

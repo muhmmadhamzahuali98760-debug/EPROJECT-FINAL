@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>INFOCOM | Sports Information</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Barlow+Condensed:wght@300;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="shortcut icon" href="img.jpg-removebg-preview (1).png" type="image/x-icon">
+
+    <style>
+        :root {
+            --accent-red:  #d32f2f;
+            --accent-blue: #1a237e;
+            --dark-bg:     #0d0d0d;
+            --soft-grey:   #f0f0f0;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Barlow Condensed', sans-serif;
+            background-color: var(--soft-grey);
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .navbar-brand { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; }
+
+       
+        .navbar {
+            background-color: #000 !important;
+            border-bottom: 4px solid var(--accent-red);
+        }
+
+        .brand-icon {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--accent-blue);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1.2rem; font-weight: 900;
+            letter-spacing: 2px; line-height: 1;
+            color: #fff;
+        }
+
+        .brand-sub {
+            font-size: 9px; text-transform: uppercase;
+            letter-spacing: 3px; color: rgba(255,255,255,.5);
+        }
+
+        .nav-link {
+            font-size: .82rem; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+            color: rgba(255,255,255,.85) !important;
+            padding: 8px 14px !important;
+            transition: color .3s, letter-spacing .3s;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--accent-red) !important; letter-spacing: 1.5px; }
+
+        .dropdown-menu {
+            background-color: #1a1a1a !important;
+            border: none;
+            box-shadow: 0 8px 30px rgba(0,0,0,.5);
+        }
+
+        .dropdown-item {
+            color: #ccc !important; font-size: .82rem;
+            font-weight: 600; letter-spacing: 1px; transition: .2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(211,47,47,.15) !important;
+            color: var(--accent-red) !important;
+        }
+
+        .btn-nav-cta {
+            border: 2px solid var(--accent-red);
+            color: #fff !important;
+            font-size: .82rem; font-weight: 700;
+            letter-spacing: 1px; border-radius: 50px;
+            padding: 8px 22px;
+            transition: background .3s;
+            text-decoration: none;
+        }
+
+        .btn-nav-cta:hover { background: var(--accent-red); }
+
+        
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+        }
+
+        .hero-slide {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0;
+            animation: slideShow 20s infinite;
+        }
+
+        .hero-slide:nth-child(1) { animation-delay:  0s; background: linear-gradient(160deg,#0d0d0d,#1a237e,#d32f2f), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1600') center/cover; background-blend-mode: multiply; }
+        .hero-slide:nth-child(2) { animation-delay:  5s; background: linear-gradient(160deg,#1a0000,#7f0000,#000),    url('https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=1600') center/cover; background-blend-mode: multiply; }
+        .hero-slide:nth-child(3) { animation-delay: 10s; background: linear-gradient(160deg,#003300,#004d1a,#1a237e), url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1600') center/cover; background-blend-mode: multiply; }
+        .hero-slide:nth-child(4) { animation-delay: 15s; background: linear-gradient(160deg,#1a1a2e,#0f3460,#d32f2f), url('https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=1600') center/cover; background-blend-mode: multiply; }
+
+        @keyframes slideShow {
+            0%  { opacity: 0; }
+            5%  { opacity: 1; }
+            25% { opacity: 1; }
+            30% { opacity: 0; }
+            100%{ opacity: 0; }
+        }
+
+        .hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0,0,0,.5); z-index: 1;
+        }
+
+        .hero-content { position: relative; z-index: 2; color: #fff; }
+
+        .hero-eyebrow {
+            font-size: .78rem; letter-spacing: 6px;
+            text-transform: uppercase; color: var(--accent-red);
+            font-weight: 600; margin-bottom: 12px;
+        }
+
+        .hero h2 {
+            font-size: clamp(3rem, 9vw, 7rem);
+            letter-spacing: 6px; text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(0,0,0,.8);
+            line-height: 1; margin-bottom: 0;
+        }
+
+        .hero h2 span { color: var(--accent-red); }
+
+        .hero-tagline {
+            font-size: clamp(.85rem, 2vw, 1.1rem);
+            letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,.7);
+            max-width: 620px; margin: 18px auto 0;
+            font-weight: 300;
+        }
+
+        .hero-divider { width: 60px; height: 4px; background: var(--accent-red); margin: 20px auto; }
+
+        .btn-explore {
+            background: var(--accent-red); color: #fff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700; font-size: .85rem;
+            letter-spacing: 3px; text-transform: uppercase;
+            padding: 14px 42px; border: none; border-radius: 0;
+            clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+            display: inline-block; text-decoration: none;
+            transition: background .3s, color .3s;
+        }
+
+        .btn-explore:hover { background: #fff; color: var(--accent-red); }
+
+        .slide-dots {
+            position: absolute; bottom: 32px;
+            left: 50%; transform: translateX(-50%);
+            z-index: 3; display: flex; gap: 10px;
+        }
+
+        .slide-dots span {
+            display: block; width: 28px; height: 3px;
+            background: rgba(255,255,255,.3);
+            animation: dotAnim 20s infinite;
+        }
+
+        .slide-dots span:nth-child(1){ animation-delay: 0s;  }
+        .slide-dots span:nth-child(2){ animation-delay: 5s;  }
+        .slide-dots span:nth-child(3){ animation-delay: 10s; }
+        .slide-dots span:nth-child(4){ animation-delay: 15s; }
+
+        @keyframes dotAnim {
+            0%  { background: var(--accent-red); transform: scaleX(1.4); }
+            25% { background: var(--accent-red); transform: scaleX(1.4); }
+            30% { background: rgba(255,255,255,.3); transform: scaleX(1); }
+            100%{ background: rgba(255,255,255,.3); transform: scaleX(1); }
+        }
+
+        
+        .stats-strip {
+            background: var(--dark-bg);
+            padding: 44px 0;
+            border-top: 4px solid var(--accent-red);
+            border-bottom: 4px solid var(--accent-red);
+        }
+
+        .stat-num {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 3rem; font-weight: 900;
+            color: var(--accent-red); line-height: 1;
+        }
+
+        .stat-label {
+            font-size: .72rem; letter-spacing: 3px;
+            text-transform: uppercase; color: rgba(255,255,255,.55);
+            margin-top: 6px;
+        }
+
+       
+        .about { background: #fff; padding: 80px 0; border-top: 5px solid var(--accent-blue); }
+
+        .section-label {
+            font-size: .72rem; letter-spacing: 5px;
+            text-transform: uppercase; color: var(--accent-red);
+            font-weight: 600; margin-bottom: 12px;
+        }
+
+        .about h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: #111; margin-bottom: 16px; }
+
+        .accent-bar { width: 50px; height: 4px; background: var(--accent-red); margin-bottom: 24px; }
+
+        .about p {
+            font-size: 1.08rem; line-height: 1.85;
+            color: #555; max-width: 740px;
+            font-weight: 400; letter-spacing: .4px;
+        }
+
+        
+        footer {
+            background: #000; color: rgba(255,255,255,.45);
+            text-align: center; padding: 28px 0;
+            font-size: .8rem; letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 4px solid var(--accent-red);
+        }
+
+        footer span { color: var(--accent-red); }
+    </style>
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-lg">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <div class="brand-icon">
+                <i class="fas fa-running text-primary"></i>
+            </div>
+            <div class="lh-1">
+                <span class="brand-name">INFO<span style="color:var(--accent-red);">COM</span></span><br>
+                <span class="brand-sub">Sports Information</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#infoNav">
+            <i class="fas fa-bars" style="color:var(--accent-red);"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="infoNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Sports</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-running me-2" style="color:var(--accent-red);"></i>Athletics</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-futbol me-2" style="color:var(--accent-red);"></i>Football</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user-ninja me-2" style="color:var(--accent-red);"></i>Martial Arts</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-swimmer me-2" style="color:var(--accent-red);"></i>Swimming</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">Players</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                    <a class="btn-nav-cta" href="information.html">
+                        <i class="fas fa-bolt me-1"></i> Explore Sports
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<section class="hero">
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+
+    <div class="hero-content container" data-aos="fade-up" data-aos-duration="1200">
+        <p class="hero-eyebrow">&#9679;&nbsp; Live · Compete · Dominate</p>
+        <h2>WELCOME TO <span>INFOCOM</span></h2>
+        <div class="hero-divider"></div>
+        <p class="hero-tagline">
+            Your one-stop platform for complete sports information,<br>famous players &amp; global updates
+        </p>
+        <a href="information.html" class="btn-explore mt-4">
+            Explore Sports &nbsp;<i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="slide-dots">
+        <span></span><span></span><span></span><span></span>
+    </div>
+</section>
+
+
+<div class="stats-strip" data-aos="fade-up">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-num">50+</div>
+                <div class="stat-label text-white">Sports Covered</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-num">200+</div>
+                <div class="stat-label text-white">Famous Players</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-num">100+</div>
+                <div class="stat-label text-white">Countries</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-num">24/7</div>
+                <div class="stat-label text-white">Live Updates</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="about">
+    <div class="container" data-aos="fade-up">
+        <p class="section-label">About The Platform</p>
+        <h2>ABOUT INFOCOM</h2>
+        <div class="accent-bar"></div>
+        <p>
+            INFOCOM is an informative sports platform designed to provide complete details
+            about different sports — their rules, history, famous players, achievements,
+            and the latest global updates. Whether you follow football, martial arts,
+            athletics, or swimming, INFOCOM brings every sport to your fingertips with
+            precision and passion.
+        </p>
+    </div>
+</section>
+
+
+<footer>
+    <p class="mb-0">© 2026 <span>INFOCOM</span> &nbsp;|&nbsp; All Rights Reserved &nbsp;|&nbsp; The Home of Sports</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
